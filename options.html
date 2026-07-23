@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unswayed Magpie — Settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 580px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+      color: #1a1a1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; }
+      input[type="text"] { background: #222; color: #eee; border-color: #444; }
+      .card { background: #1a1a1a; border-color: #333; }
+      .hint, .sub { color: #999; }
+      code { background: #2a2a2a; }
+    }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .sub { color: #666; margin-top: 0; font-size: 14px; }
+    .card {
+      border: 1px solid #e2e2e2;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 10px; }
+    .opt { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0; font-weight: 400; }
+    .opt input { margin: 3px 0 0 0; }
+    .opt .desc { font-size: 12px; color: #777; display: block; }
+    @media (prefers-color-scheme: dark) { .opt .desc { color: #999; } }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .hint { font-size: 12px; color: #777; margin-top: 10px; }
+    .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; vertical-align: middle; margin-left: 6px; }
+    .tag.ok { background: #e3f4e6; color: #2e7d32; }
+    .tag.guess { background: #fdeecf; color: #8a6d00; }
+    @media (prefers-color-scheme: dark) {
+      .tag.ok { background: #16341b; color: #7fd18a; }
+      .tag.guess { background: #3a2f10; color: #e0c56a; }
+    }
+    .toggle-row { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    hr { border: 0; border-top: 1px solid #e2e2e2; margin: 20px 0; }
+    @media (prefers-color-scheme: dark) { hr { border-top-color: #333; } }
+    button {
+      margin-top: 20px;
+      background: #1877f2;
+      color: #fff;
+      border: 0;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #166fe0; }
+    #status { margin-left: 12px; color: #2e7d32; font-size: 14px; opacity: 0; transition: opacity .2s; }
+    #status.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>Unswayed Magpie</h1>
+  <p class="sub">When Facebook drops you on the algorithmic feed, send you to the chronological feed you actually want.</p>
+
+  <div class="card">
+    <div class="toggle-row">
+      <input type="checkbox" id="enabled" />
+      <label for="enabled" style="margin:0;">Extension enabled</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>Preferred feed</label>
+
+    <div class="opt">
+      <input type="radio" name="dest" value="https://www.facebook.com/?filter=all&sk=h_chr" />
+      <span>All (chronological)<span class="tag ok">verified</span><span class="desc">Everything you actually follow — friends, pages, groups — newest first. No algorithm, no suggested junk. The default.</span></span>
+    </div>
+    <div class="opt">
+      <input type="radio" name="dest" value="https://www.facebook.com/?filter=friends&sk=h_chr" />
+      <span>Friends only<span class="tag ok">verified</span><span class="desc">Just your friends' posts, newest first — no pages or groups at all.</span></span>
+    </div>
+    <div class="opt">
+      <input type="radio" name="dest" value="https://www.facebook.com/?filter=favorites&sk=h_chr" />
+      <span>Favorites<span class="tag guess">check</span><span class="desc">Only the people/pages you've marked as Favorites in Facebook.</span></span>
+    </div>
+    <div class="opt">
+      <input type="radio" name="dest" value="https://www.facebook.com/?filter=groups&sk=h_chr" />
+      <span>Groups<span class="tag guess">check</span><span class="desc">Only posts from groups you're in.</span></span>
+    </div>
+    <div class="opt">
+      <input type="radio" name="dest" value="https://www.facebook.com/?filter=pages&sk=h_chr" />
+      <span>Pages<span class="tag guess">check</span><span class="desc">Only posts from pages you follow.</span></span>
+    </div>
+
+    <hr />
+
+    <div class="opt">
+      <input type="radio" name="dest" value="custom" />
+      <span>Custom URL<span class="desc">Any URL — e.g. keep yourself off the feed entirely with <code>facebook.com/notifications</code>.</span></span>
+    </div>
+    <input type="text" id="customUrl" placeholder="https://www.facebook.com/?filter=friends&sk=h_chr" />
+
+    <div class="hint">
+      <strong>verified</strong> filters are confirmed working. <strong>check</strong> filters follow Facebook's same
+      <code>?filter=&lt;name&gt;&sk=h_chr</code> pattern and should work — if one lands you on the algorithmic feed instead,
+      Facebook may use a different internal name; open that filter from Facebook's own sidebar, copy the URL, and paste it into Custom.
+      Unswayed Magpie only redirects when <code>sk=h_chr</code> is missing, so it never loops on a chronological feed.
+    </div>
+
+    <button id="save">Save</button>
+    <span id="status">Saved ✓</span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

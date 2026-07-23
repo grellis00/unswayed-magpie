@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Unswayed Magpie",
+  "version": "1.0.0",
+  "description": "Reclaim your Facebook feed. Skips the algorithmic home feed and drops you on a chronological one you choose.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.facebook.com/*",
+        "*://facebook.com/*",
+        "*://m.facebook.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
